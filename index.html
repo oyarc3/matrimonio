@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Fabián y Elisa</title>
+    <!-- Fuente Elegante -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+        /* Contenedor elegante de los mensajes */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid rgba(230, 230, 230, 0.8);
+            max-width: 500px;
+            width: 90%;
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            color: #b38f4d;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        /* Estilos y animación del Can-Am */
+        .canam-btn {
+            width: 130px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .canam-btn:hover {
+            transform: scale(1.08);
+        }
+        .canam-animation {
+            animation: driveOut 0.8s forwards ease-in-out;
+        }
+        @keyframes driveOut {
+            0% { transform: translateX(0) scale(1); opacity: 1; }
+            50% { transform: translateX(50px) scale(0.95); opacity: 0.5; }
+            100% { transform: translateX(400px) scale(0.8); opacity: 0; }
+        }
+        /* Estilos de las cajas de regalo */
+        .gift-box {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .gift-box:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+        /* Tamaños descendientes de las cajas */
+        .box-1 { width: 180px; }
+        .box-2 { width: 150px; }
+        .box-3 { width: 120px; }
+        .box-4 { width: 90px; }
+        .box-5 { width: 65px; }
+
+        /* Pantalla final del regalo */
+        .regalo-final {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        /* Ocultar pantallas inactivas */
+        .screen {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.6s ease forwards;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Música de fondo discreta */
+        #music-control {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 0.8rem;
+            color: #aaa;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio de fondo -->
+    <audio id="bg-music" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <!-- PANTALLA 1 -->
+        <div class="screen active" id="screen-1">
+            <h1>Fabián & Elisa</h1>
+            <p>El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección. Hoy celebran el inicio de su viaje más hermoso.</p>
+            <p style="font-size: 0.9rem; color: #888;">Presiona el Can-Am para encender los motores y encender la música</p>
+            <img src="canam.png" class="canam-btn" alt="Can-Am" onclick="nextScreenWithDrive(1)">
+        </div>
+
+        <!-- PANTALLA 2 -->
+        <div class="screen" id="screen-2">
+            <h1>Una Gran Aventura</h1>
+            <p>Hay momentos en la vida que son perfectos por sí solos, pero compartirlos con las personas que amas los hace inolvidables. Queremos hacerles un regalo un poco especial...</p>
+            <img src="canam.png" class="canam-btn" alt="Can-Am" onclick="nextScreenWithDrive(2)">
+        </div>
+
+        <!-- PANTALLA 3 -->
+        <div class="screen" id="screen-3">
+            <h1>El Camino Juntos</h1>
+            <p>A lo largo de su historia han superado rutas, construido recuerdos hermosos y diseñado un destino del cual todos nos sentimos orgullosos de ser testigos.</p>
+            <img src="canam.png" class="canam-btn" alt="Can-Am" onclick="nextScreenWithDrive(3)">
+        </div>
+
+        <!-- PANTALLA 4 -->
+        <div class="screen" id="screen-4">
+            <h1>Un Voto de Amor</h1>
+            <p>Casarse es elegir a tu compañero de aventuras para toda la vida. Es saber que, sin importar lo difícil que se ponga el terreno, siempre habrá alguien sosteniendo tu mano.</p>
+            <img src="canam.png" class="canam-btn" alt="Can-Am" onclick="nextScreenWithDrive(4)">
+        </div>
+
+        <!-- PANTALLA 5 -->
+        <div class="screen" id="screen-5">
+            <h1>Vuestra Historia</h1>
+            <p>Cada sonrisa compartida, cada mirada de complicidad y cada paso que han dado los ha traído a este instante mágico, el umbral de su matrimonio civil.</p>
+            <img src="canam.png" class="canam-btn" alt="Can-Am" onclick="nextScreenWithDrive(5)">
+        </div>
+
+        <!-- PANTALLA 6 -->
+        <div class="screen" id="screen-6">
+            <h1>El Próximo Destino</h1>
+            <p>Queremos que recuerden cada segundo de este gran paso. Por eso, hemos pensado en algo que les permita congelar el tiempo y revivir su felicidad cuando miren atrás.</p>
+            <img src="canam.png" class="canam-btn" alt="Can-Am" onclick="nextScreenWithDrive(6)">
+        </div>
+
+        <!-- PANTALLA 7 -->
+        <div class="screen" id="screen-7">
+            <h1>Compañeros de Ruta</h1>
+            <p>Que la pasión que los une en sus pasatiempos y en el día a día sea el motor que nunca deje de avanzar, abriendo nuevos caminos llenos de bendiciones.</p>
+            <img src="canam.png" class="canam-btn" alt="Can-Am" onclick="nextScreenWithDrive(7)">
+        </div>
+
+        <!-- PANTALLA 8 -->
+        <div class="screen" id="screen-8">
+            <h1>Magia Eterna</h1>
+            <p>El amor verdadero es como el arte: captura la esencia del alma. Esperamos que la travesía que están consolidando deje una huella imborrable.</p>
+            <img src="canam.png" class="canam-btn" alt="Can-Am" onclick="nextScreenWithDrive(8)">
+        </div>
+
+        <!-- PANTALLA 9 -->
+        <div class="screen" id="screen-9">
+            <h1>Con Mucho Cariño</h1>
+            <p>Preparamos este detalle pensando exclusivamente en la alegría que nos da verlos dar el "Sí, acepto". Es hora de empezar a descubrir la sorpresa...</p>
+            <img src="canam.png" class="canam-btn" alt="Can-Am" onclick="nextScreenWithDrive(9)">
+        </div>
+
+        <!-- PANTALLA 10 -->
+        <div class="screen" id="screen-10">
+            <h1>¿Listos para la Sorpresa?</h1>
+            <p>Es por esto que les queremos regalar algo desde el fondo de nuestro corazón... ¡Presiónanos para comenzar esta aventura!</p>
+            <img src="canam.png" class="canam-btn" alt="Can-Am" onclick="nextScreenWithDrive(10)">
+        </div>
+
+        <!-- PANTALLA 11 (Caja 1) -->
+        <div class="screen" id="screen-11">
+            <h1>Un detalle para ustedes...</h1>
+            <p>¡Toca el regalo para abrirlo!</p>
+            <img src="caja1.png" class="gift-box box-1" alt="Regalo 1" onclick="nextScreen(11)">
+        </div>
+
+        <!-- PANTALLA 12 (Caja 2) -->
+        <div class="screen" id="screen-12">
+            <h1>Un poco más cerca...</h1>
+            <p>¡Sigue abriéndolo!</p>
+            <img src="caja2.png" class="gift-box box-2" alt="Regalo 2" onclick="nextScreen(12)">
+        </div>
+
+        <!-- PANTALLA 13 (Caja 3) -->
+        <div class="screen" id="screen-13">
+            <h1>¡Ya casi!</h1>
+            <p>¿Qué habrá dentro?</p>
+            <img src="caja3.png" class="gift-box box-3" alt="Regalo 3" onclick="nextScreen(13)">
+        </div>
+
+        <!-- PANTALLA 14 (Caja 4) -->
+        <div class="screen" id="screen-14">
+            <h1>Falta muy poco...</h1>
+            <p>¡Una capa más!</p>
+            <img src="caja4.png" class="gift-box box-4" alt="Regalo 4" onclick="nextScreen(14)">
+        </div>
+
+        <!-- PANTALLA 15 (Caja 5) -->
+        <div class="screen" id="screen-15">
+            <h1>¡Último esfuerzo!</h1>
+            <p>¡Ábrelo ahora!</p>
+            <img src="caja5.png" class="gift-box box-5" alt="Regalo 5" onclick="nextScreen(15)">
+        </div>
+
+        <!-- PANTALLA 16 (REGALO FINAL) -->
+        <div class="screen" id="screen-16">
+            <h1>¡Felicidades Fabián y Elisa!</h1>
+            <p>¡Nuestro regalo para su hermosa unión!</p>
+            <img src="regalo.png" class="regalo-final" alt="Tu Regalo Fotográfico">
+        </div>
+        
+        <div id="music-control" onclick="toggleMusic()">🎵 Música</div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        let musicStarted = false;
+
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().catch(e => console.log("Audio en espera de interacción humana."));
+                musicStarted = true;
+            }
+        }
+
